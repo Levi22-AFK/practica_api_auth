@@ -49,10 +49,7 @@ Se agregó la tabla `usuarios` para iniciar sesión con JWT y dar permisos segú
    ```
    La API queda en http://127.0.0.1:5000
 
-Para registrar otro usuario con la contraseña cifrada:
-```
-python crear_usuario.py usuario contraseña rol
-```
+Para registrar otro usuario con la contraseña cifrada se ejecuta `python crear_usuario.py` y el programa pide el username, el password y el rol.
 
 ## Usuarios de prueba
 

@@ -118,8 +118,6 @@ def crear_estudiante():
     try:
         nuevo_id = db.crear_estudiante(datos["nombre"], datos["apellido"], datos["correo"], datos["carrera_id"])
     except Error as e:
-        if e.errno == 1062:
-            return jsonify({"error": "Ese correo ya está registrado"}), 409
         return jsonify({"error": "Error en la base de datos: " + str(e)}), 500
     estudiante = db.obtener_estudiante(nuevo_id)
     return jsonify({"mensaje": "Estudiante creado correctamente", "estudiante": estudiante}), 201
@@ -138,8 +136,6 @@ def editar_estudiante(id):
     try:
         db.actualizar_estudiante(id, datos["nombre"], datos["apellido"], datos["correo"], datos["carrera_id"])
     except Error as e:
-        if e.errno == 1062:
-            return jsonify({"error": "Ese correo ya está registrado"}), 409
         return jsonify({"error": "Error en la base de datos: " + str(e)}), 500
     estudiante = db.obtener_estudiante(id)
     return jsonify({"mensaje": "Estudiante actualizado correctamente", "estudiante": estudiante}), 200
